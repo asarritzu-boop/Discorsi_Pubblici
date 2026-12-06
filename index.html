@@ -921,9 +921,8 @@ document.getElementById('assignTitoloManuale').style.display = 'none';
         }
 
         function confermaAssegnazione() {
-    let num = document.getElementById('assignNum').value;
-    const manuale = document.getElementById('assignNumManuale').value;
-    if(!num && manuale) num = manuale;
+    const campoManuale = document.getElementById('assignNumManuale');
+let num = (campoManuale.style.display === 'none') ? document.getElementById('assignNum').value : campoManuale.value;
 
     const data = document.getElementById('assignDate').value;
     const orat = document.getElementById('assignOratore').value.trim();
