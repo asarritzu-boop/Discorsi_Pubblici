@@ -1271,7 +1271,7 @@ function generaPDFProgramma() {
                     },
                     body: [
                         ['Oratore',    `${disc.oratore || '—'}${disc.congregazione || ''}`],
-                        ['Schema',     disc.schema ? `#${disc.schema} – ${disc.titolo}` : disc.titolo],
+                        ['Tema',     disc.schema ? `#${disc.schema} – ${disc.titolo}` : disc.titolo],
                         ['Presidente', presidente],
                         ['Lettore W',  lettore],
                     ]
