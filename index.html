@@ -714,7 +714,15 @@
             document.getElementById('schemaTitolo').value = '';
             renderSchemi();
         }
-
+function eliminaSchema(num) {
+    const usi = getEventi().filter(e => e.schemaNum === num).length;
+    const avviso = usi
+        ? `Eliminare lo schema #${num}?\n\nHa ${usi} assegnazione/i nel calendario: resteranno, ma senza titolo ("Titolo non trovato").`
+        : `Eliminare lo schema #${num}?`;
+    if (!confirm(avviso)) return;
+    localStorage.setItem('schemi', JSON.stringify(getSchemi().filter(s => s.num !== num)));
+    renderSchemi();
+}
         function renderSchemi() {
     const container = document.getElementById('lista-schemi-render');
     const counter = document.getElementById('counter-risultati-schemi'); // Riferimento al nuovo contatore
@@ -782,6 +790,7 @@
                     </div>
                 `).join('') || '<span style="font-size:12px; color:#999;">Nessun dato</span>'}
                 <button class="btn btn-schemi" style="width:100%; margin-top:10px; padding:10px; font-size:12px;" onclick="apriAssegnazione('${s.num}')">+ ASSEGNA ORA</button>
+                <button class="btn btn-schemi" style="width:100%; margin-top:8px; padding:10px; font-size:12px; background:#ff3b30; color:white;" onclick="eliminaSchema('${s.num}')">🗑 ELIMINA SCHEMA</button>
             </div>
         </div>
     `).join('');
