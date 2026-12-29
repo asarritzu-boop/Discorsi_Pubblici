@@ -1144,6 +1144,15 @@ function aggiuntaMesePDF() {
     container.appendChild(div);
 }
 
+       function getIncarichi() { return JSON.parse(localStorage.getItem('incarichi') || '{}'); }
+function salvaIncarico(data, campo, valore) {
+    const inc = getIncarichi();
+    inc[data] = { ...inc[data], [campo]: valore };
+    localStorage.setItem('incarichi', JSON.stringify(inc));
+}
+function valoreIncarico(data, campo) {
+    return (getIncarichi()[data]?.[campo] || '').replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+}
 function caricaDettagliDiscorsiPDF() {
     const container = document.getElementById('pdf-mesi-container');
     if (container.children.length === 0) { alert('Aggiungi almeno un mese.'); return; }
@@ -1200,9 +1209,9 @@ function caricaDettagliDiscorsiPDF() {
                       <strong>${disc.schema ? 'Schema #' + disc.schema + ':' : 'Titolo:'}</strong> ${disc.titolo}
                    </div>
                    <div style="display:flex; flex-direction:column; gap:6px;">
-                       <input type="text" id="pdf-presidente-${i}" placeholder="Presidente" style="padding:8px; border-radius:7px; border:1px solid #ddd; font-size:13px;">
+                       <input type="text" id="pdf-presidente-${i}" placeholder="Presidente" value="${valoreIncarico(disc.data,'p')}" oninput="salvaIncarico('${disc.data}','p',this.value)" style="padding:8px; border-radius:7px; border:1px solid #ddd; font-size:13px;">
                      
-                       <input type="text" id="pdf-lettore-${i}" placeholder="Lettore W" style="padding:8px; border-radius:7px; border:1px solid #ddd; font-size:13px;">
+                       <input type="text" id="pdf-lettore-${i}" placeholder="Lettore W" value="${valoreIncarico(disc.data,'l')}" oninput="salvaIncarico('${disc.data}','l',this.value)" style="padding:8px; border-radius:7px; border:1px solid #ddd; font-size:13px;">
                    </div>`
             }
         </div>
@@ -2050,6 +2059,7 @@ async function syncToCloud() {
     oratori:         localStorage.getItem('oratori')         || '[]',
     oratori_esterni: localStorage.getItem('oratori_esterni') || '[]',
     giornoAdunanza:  localStorage.getItem('giornoAdunanza')  || '0',
+          incarichi:       localStorage.getItem('incarichi')       || '{}',
     updatedAt:       new Date().toISOString()
   };
   try {
@@ -2068,7 +2078,7 @@ async function syncToCloud() {
     const snap = await getDoc(doc(window._db, 'users', user.uid, 'backup', 'main'));
     if (!snap.exists()) return;
     const d = snap.data();
-    ['schemi','eventi','oratori','oratori_esterni','giornoAdunanza'].forEach(k => {
+        ['schemi','eventi','oratori','oratori_esterni','giornoAdunanza','incarichi'].forEach(k => {
       if (d[k]) localStorage.setItem(k, d[k]);
     });
     location.reload();
@@ -2086,7 +2096,7 @@ async function syncFromCloud() {
     if (!snap.exists()) return alert('Nessun backup Cloud trovato per questo account.');
     if (!confirm('Sovrascrivere i dati locali con quelli del Cloud?')) return;
     const d = snap.data();
-    ['schemi','eventi','oratori','oratori_esterni','giornoAdunanza'].forEach(k => {
+        ['schemi','eventi','oratori','oratori_esterni','giornoAdunanza','incarichi'].forEach(k => {
       if (d[k]) localStorage.setItem(k, d[k]);
     });
     alert('✅ Dati ripristinati dal Cloud!');
