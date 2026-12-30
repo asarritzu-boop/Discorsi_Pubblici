@@ -1515,7 +1515,7 @@ document.getElementById('assignTitoloManuale').style.display = 'block';
             document.getElementById('oratNote').value = o.note;
             oratoreInModifica = id;
             document.getElementById('btnSalvaOratore').innerText = "MODIFICA ORATORE";
-            window.scrollTo(0,0);
+                document.getElementById('view-interni').scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         function eliminaOratore(id) {
@@ -1862,7 +1862,7 @@ function caricaEsterno(id) {
     document.getElementById('extNote').value = o.note;
     esternoInModifica = id;
     document.getElementById('btnSalvaEsterno').innerText = "MODIFICA ESTERNO";
-    window.scrollTo(0,0);
+        document.getElementById('view-esterni').scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function eliminaEsterno(id) {
