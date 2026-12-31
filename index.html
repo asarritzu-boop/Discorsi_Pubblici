@@ -187,16 +187,15 @@
 #user-badge{font-size:13px;color:#5a5e70;overflow:hidden;text-overflow:ellipsis}
 .rischio{border-top:1px solid #dddee6}
 .rischio button{color:#b3261e}
-@media (min-width:800px){
-  .hero{padding:32px 0 40px;border-radius:0}
-  .hero h1{font-size:30px}
-  .hero-btn{padding:0 18px}
-  .hero-btn span{display:inline}
-  .hero-btn .ic{display:none}
-  .cal-card{margin-top:40px;padding:36px;gap:24px;font-size:32px}
-  .home-body{display:grid;grid-template-columns:2fr 1fr;gap:32px;align-items:start;padding-top:32px}
-  .voci{background:none;display:flex;flex-direction:column;gap:14px}
-  .voci button,.voci button:last-child{min-height:104px;padding:24px;background:#fff;border-radius:16px;border:0;font-size:20px}
+@media (min-width:700px) and (orientation:portrait){
+  #main-menu .hero h1{font-size:36px}
+  #main-menu .cal-card{font-size:34px;padding:36px}
+  #main-menu small{font-size:18px}
+  #main-menu .ic{width:32px;height:32px}
+  #main-menu .cal-card .ic,#main-menu .voci .ic{width:42px;height:42px}
+  #main-menu .voci button{font-size:26px;gap:22px;padding:8px 28px}
+  #main-menu .dati button{font-size:21px;justify-content:center;gap:14px}
+  #main-menu .lato h2,#main-menu .riga button,#main-menu #user-badge{font-size:18px}
 }
 /* ===== Home a tutto schermo e icone colorate ===== */
 #main-menu{min-height:100vh;min-height:100dvh}
